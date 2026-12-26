@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lacak paket nya dull</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: light;
+            --bg: #2a0f52;
+            --box: #fbf7ff;
+            --ink: #3b1670;
+            --tape: #b892ff;
+            --mute: #7a62a3
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 20px
+        }
+
+        main {
+            background: var(--box);
+            width: 100%;
+            max-width: 400px;
+            border-top: 18px solid var(--tape);
+            border-radius: 6px;
+            padding: 24px
+        }
+
+        h1 {
+            font-size: 2rem;
+            line-height: 1.1;
+            margin-bottom: 8px
+        }
+
+        p {
+            line-height: 1.6;
+            margin: 8px 0
+        }
+
+        .mute {
+            color: var(--mute)
+        }
+
+        ol {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0
+        }
+
+        li {
+            border-left: 3px solid var(--tape);
+            padding: 0 0 18px 16px
+        }
+
+        li:last-child {
+            padding-bottom: 0
+        }
+
+        button {
+            width: 100%;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 1rem;
+            padding: 14px;
+            margin-top: 10px;
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            background: var(--ink);
+            color: #fff;
+            cursor: pointer
+        }
+
+        button.alt {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        button:focus-visible {
+            outline: 3px solid var(--tape);
+            outline-offset: 2px
+        }
+
+        .jalan {
+            position: relative;
+            height: 120px;
+            margin: 20px 0;
+            border-radius: 6px;
+            overflow: hidden;
+            background: linear-gradient(#cfe6ff 62%, #5cab5c 62% 68%, #3b4256 68%)
+        }
+
+        .jalan::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 8px;
+            height: 4px;
+            background: repeating-linear-gradient(90deg, #fff 0 20px, transparent 20px 40px)
+        }
+
+        .jalan.gerak::after {
+            animation: marka .35s linear infinite
+        }
+
+        @keyframes marka {
+            to {
+                transform: translateX(-40px)
+            }
+        }
+
+        .jalan::after {
+            right: -40px
+        }
+
+        #truk {
+            position: absolute;
+            z-index: 1;
+            bottom: 14px;
+            left: 0;
+            width: 110px;
+            height: 70px;
+            object-fit: contain;
+            object-position: bottom;
+            transition: left 1s ease-in-out
+        }
+
+        #box {
+            display: block;
+            width: 130px;
+            margin: 12px auto;
+            animation: jatuh .6s
+        }
+
+        @keyframes jatuh {
+            from {
+                transform: translateY(-60px);
+                opacity: 0
+            }
+        }
+
+        .barang {
+            border: 2px solid var(--ink);
+            border-radius: 6px;
+            padding: 14px;
+            margin: 12px 0;
+            animation: jatuh .5s
+        }
+
+        .voucher {
+            background: var(--tape);
+            border-style: dashed
+        }
+
+        .barang img {
+            width: 100%;
+            display: block
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+
+            *,
+            *::after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        [hidden] {
+            display: none !important
+        }
+
+        body {
+            background: radial-gradient(circle at 50% 0, #8a4fe0, #2a0f52 55%, #14062b);
+            background-attachment: fixed;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: "✦  ·  ✧      ·   ✦     ·  ✧";
+            position: fixed;
+            inset: 0;
+            color: #e4d4ff;
+            font-size: 2rem;
+            line-height: 4;
+            word-spacing: 2rem;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: .35
+        }
+
+        main {
+            position: relative;
+            border-top: 0;
+            border-radius: 24px;
+            border: 2px solid var(--tape);
+            box-shadow: 0 0 40px #b892ff88
+        }
+
+        h1 {
+            color: #5b21b6
+        }
+
+        button {
+            border-radius: 999px;
+            border-color: #6d28d9;
+            background: linear-gradient(90deg, #6d28d9, #a855f7)
+        }
+
+        button.alt {
+            background: #fff;
+            color: var(--ink)
+        }
+
+        .barang {
+            border-radius: 16px;
+            border-color: var(--tape);
+            background: #fff
+        }
+
+        .voucher {
+            background: linear-gradient(135deg, #e9dcff, #c9a8ff);
+            border-color: #6d28d9
+        }
+
+        .barang img {
+            border-radius: 10px
+        }
+
+        .jalan {
+            border-radius: 16px;
+            background: linear-gradient(#2a0f52, #b57cf0 62%, #7a5ca8 62% 68%, #2d2140 68%)
+        }
+
+        #tunda.kabur {
+            width: auto;
+            display: block;
+            margin: 10px auto 0;
+            padding: 12px 18px;
+            position: relative;
+            z-index: 5;
+            transition: transform .25s
+        }
+
+        .love {
+            position: fixed;
+            pointer-events: none;
+            z-index: 20
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section id="lacak">
+            <h1>Ada paket buat <span id="nama"></span></h1>
+            <p class="mute">No. resi: MAAF-001</p>
+            <div class="jalan" id="jalan"><img id="truk" alt="truk"></div>
+            <ol id="status"></ol>
+            <svg id="box" viewBox="0 0 120 100" hidden aria-label="paket">
+                <path d="M10 30h100v66H10z" fill="#c98f52" />
+                <path d="M4 14h112v18H4z" fill="#dda86a" />
+                <path d="M50 14h20v82H50z" fill="#b892ff" />
+            </svg>
+            <button id="cek">Cek posisi paket</button>
+        </section>
+        <section id="surat" hidden>
+            <h1>Isi paketnya</h1>
+            <div class="barang">
+                <p id="isi"></p>
+                <p><b>Janji gw:</b> <span id="janji"></span></p>
+            </div>
+            <div class="barang voucher">
+                <h2>Voucher ketemu taehyung 1x</h2>
+                <p>Dapet voucher buat ketemu taehyung</p>
+            </div>
+            <div class="barang"><img id="foto" alt="Foto kita">
+                <p id="caption"></p>
+            </div>
+            <button id="terima">Terima paketnya</button>
+            <button class="alt" id="tunda">Gw butuh waktu dulu</button>
+        </section>
+        <section id="akhir" hidden>
+            <h1 id="judul"></h1>
+            <p id="pesan"></p>
+        </section>
+    </main>
+    <script>
+        // ===== EDIT BAGIAN INI =====
+        const data = {
+            temen: "My Nala Kuh",
+            gw: "paikk imupp gantengg",
+            surat: "maapin ak yakk my nala kuhh, bikin kmu kesel karena ak bahas bities. oke aku ga bahas lagi ko janji",
+            janji: "gabakal gua bahas bities lagi",
+            truk: "gambar/motor.png",   // gambar motor/truk: PNG transparan, hadap kanan
+            foto: "gambar/taehyung.jpg",   // taro foto di folder yang sama
+            caption: "NIH TAEHYUNG BWAT KAMUWWW"
+        };
+        // ===========================
+        const tahap = [
+            "Cepetan gilakk",
+            "Bentar paketnya lagi nyangkut di dc cakung",
+            "Lolos dari dc cakung, kurir takut say sorry ke my nala kuh",
+            "Kurir otw sambil latihan ngomong",
+            "Anjayyy sampe cipete nih dull"
+        ];
+        const $ = id => document.getElementById(id);
+        $("nama").textContent = data.temen;
+        $("isi").textContent = data.surat;
+        $("janji").textContent = data.janji;
+
+        // truk cadangan, dipake kalau truk.png ga ketemu
+        const trukCadangan = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 54"><rect x="2" y="4" width="56" height="34" fill="#b892ff"/><path d="M60 14h20l14 14v16H60z" fill="#7b3fe4"/><circle cx="22" cy="45" r="9" fill="#3b1670"/><circle cx="76" cy="45" r="9" fill="#3b1670"/></svg>');
+        $("truk").onerror = () => { $("truk").onerror = null; $("truk").src = trukCadangan; };
+        $("truk").src = data.truk;
+
+        $("foto").onerror = () => $("foto").alt = "(taro foto.jpg di folder yang sama)";
+        $("foto").src = data.foto;
+        $("caption").textContent = data.caption;
+
+        let i = 0;
+        let timerJalan;
+        function tambah() {
+            const li = document.createElement("li");
+            li.textContent = tahap[i++];
+            $("status").appendChild(li);
+            const p = (i - 1) / (tahap.length - 1);
+            setTimeout(() => $("truk").style.left = "calc((100% - 110px) * " + p + ")", 50);
+            if (i > 1) {   // marka jalan gerak selama truk maju
+                $("jalan").classList.add("gerak");
+                clearTimeout(timerJalan);
+                timerJalan = setTimeout(() => $("jalan").classList.remove("gerak"), 1050);
+            }
+        }
+        tambah();
+
+        $("cek").onclick = () => {
+            if (i < tahap.length) {
+                tambah();
+                if (i === tahap.length) {
+                    $("cek").disabled = true;
+                    setTimeout(() => {
+                        $("box").removeAttribute("hidden");
+                        $("cek").textContent = "Buka paket";
+                        $("cek").disabled = false;
+                    }, 1100);
+                }
+            } else {
+                $("lacak").hidden = true;
+                $("surat").hidden = false;
+            }
+        };
+        function selesai(judul, pesan) {
+            $("surat").hidden = true;
+            $("akhir").hidden = false;
+            $("judul").textContent = judul;
+            $("pesan").textContent = pesan;
+        }
+        $("terima").onclick = () => selesai("Paket diterima",
+            "Makasih ya. Screenshot ini berlaku buat 1x ketemu taehyung. Dari " + data.gw + ".");
+        // tombol kabur: makin gede tiap dipencet, terus meledak
+        const teksKabur = ["Eitss ga kena", "Mau kemana dull", "Ga bisa wlee", "Udah maapin aja", "AWAS MAU MELEDAK"];
+        let kabur = 0;
+        $("tunda").onclick = () => {
+            const b = $("tunda");
+            if (kabur === teksKabur.length) return meledak(b);
+            b.classList.add("kabur");
+            b.textContent = teksKabur[kabur++];
+            const skala = 1 + kabur * 0.12;
+            const ruang = Math.max(0, (b.parentElement.clientWidth - b.offsetWidth * skala) / 2);
+            const x = (kabur % 2 ? 1 : -1) * ruang * (0.5 + Math.random() * 0.5);
+            const y = -Math.random() * 220;
+            b.style.transform = `translate(${x}px, ${y}px) scale(${skala})`;
+        };
+        function meledak(b) {
+            const r = b.getBoundingClientRect();
+            b.hidden = true;
+            const isi = ["💜", "💜", "💜", "💖", "💕"];
+            for (let n = 0; n < 120; n++) {
+                const el = document.createElement("span");
+                el.className = "love";
+                el.textContent = isi[n % isi.length];
+                el.style.left = r.left + r.width / 2 + "px";
+                el.style.top = r.top + r.height / 2 + "px";
+                el.style.fontSize = 14 + Math.random() * 30 + "px";
+                document.body.appendChild(el);
+                const sudut = Math.random() * Math.PI * 2;
+                const jarak = 80 + Math.random() * 420;
+                el.animate([
+                    { transform: "translate(-50%,-50%) scale(.2)", opacity: 1 },
+                    { transform: `translate(${Math.cos(sudut) * jarak}px, ${Math.sin(sudut) * jarak}px)`, opacity: 1, offset: 0.6 },
+                    { transform: `translate(${Math.cos(sudut) * jarak}px, ${Math.sin(sudut) * jarak + 140}px)`, opacity: 0 }
+                ], { duration: 1500 + Math.random() * 1200, easing: "ease-out", fill: "forwards" })
+                    .onfinish = () => el.remove();
+            }
+        }
+    </script>
+</body>
+
+</html>
